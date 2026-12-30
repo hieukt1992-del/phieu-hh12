@@ -316,7 +316,7 @@ pre.bb-gen{margin:0;white-space:pre-wrap;font:14px/1.55 "Times New Roman",Times,
 <script type="module">
 /* ===================== Cấu hình (SỬA CÁC DÒNG NÀY KHI TẠO DỰ ÁN MỚI) ===================== */
 const PROJECT_CODE='HH12';
-const APP_VER='2026-12-30a'; // đổi mỗi lần cập nhật web: máy đang mở bản cũ sẽ được nhắc tải lại
+const APP_VER='2026-12-30b'; // đổi mỗi lần cập nhật web: máy đang mở bản cũ sẽ được nhắc tải lại
 const PROJECT_LABEL='DỰ ÁN KHÁCH SẠN, VĂN PHÒNG, BẢO TÀNG HH12 CỔ LOA';
 const NCC_CAT_KEY='Kết cấu';
 const ADMIN='hieukt1992@gmail.com';
@@ -1116,7 +1116,7 @@ async function doSign(s){
     await DB.updateSlip(s.id,{steps,currentStep:finished?steps.length:nextManual,status:finished?'done':'pending'});
     remember({id:s.id,code:s.code,doi:s.head.doi||s.head.don_vi||'',at:now});
     toast(finished?(missing.length?'Đã ký xong. Chưa có chữ ký mẫu của '+missing.join(', ')+' nên để trống (tải lên ở Quản trị).':'Đã ký xong '+s.code+', phiếu hoàn tất. Cần xuất PDF: mở lại phiếu ở Tất cả phiếu.'):'Đã ký, chuyển cấp tiếp theo.');
-    if(finished&&s.head.sdt){const pz=modal(`<h3>Đã duyệt xong</h3><p class="hint" style="color:var(--ink)">Gửi link phiếu <b>${esc(s.code)}</b> cho người đề nghị qua Zalo số <b>${esc(s.head.sdt)}</b>. Bấm nút dưới: tin nhắn được sao chép sẵn và Zalo mở đúng số này, bạn chỉ cần dán và gửi.</p><div class="row"><button class="btn red" id="zSend">Gửi Zalo cho ${esc(s.head.sdt)}</button><button class="btn" data-m="x">Để sau</button></div>`);$('zSend').onclick=()=>openZalo(s);await pz;}
+    if(finished&&s.head.sdt){const pz=modal(`<h3>Đã duyệt xong</h3><p class="hint" style="color:var(--ink)">Gửi link phiếu <b>${esc(s.code)}</b> cho người đề nghị qua Zalo số <b>${esc(s.head.sdt)}</b>. Bấm nút dưới: tin nhắn được sao chép sẵn và Zalo mở đúng số này, bạn chỉ cần dán và gửi.</p><div class="row"><button class="btn red" id="zSend">Gửi Zalo cho ${esc(s.head.sdt)}</button><button class="btn" data-m="x">Để sau</button></div>`);$('zSend').onclick=async()=>{await openZalo(s);$('modal').__done('z');};await pz;} // bấm Gửi Zalo hay Để sau đều đóng hộp rồi về Chờ ký
     location.hash='#/duyet'; // ký xong quay về danh sách Chờ ký
   }catch(e){toast('Không ký được: '+(e.code||e.message));}
 }
